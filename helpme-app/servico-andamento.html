@@ -1,0 +1,199 @@
+<!--
+  TELA: Serviço em andamento (servico-andamento.html?id=<id da contratação>) — US-009 (decisão D8)
+  OBJETIVO: Contratação 'aceita': cliente e profissional veem o contato um do outro (Ligar / WhatsApp)
+  e qualquer um marca como concluída (só com valor aprovado, US-023); o cliente cancela antes de aprovar.
+  'concluida': mostra o resumo, sem ações; o cliente avalia o profissional (US-025) e edita depois.
+  (O nome antigo foi mantido; agora lê a tabela 'contratacoes', não a antiga 'pedidos'.)
+  REGRAS: exige sessão. Só as partes enxergam a contratação (RLS). O contato vem da função
+  contato_contraparte (BR07: o telefone do cliente só é liberado ao profissional depois do aceite).
+  Status 'solicitada'/'recusada'/'cancelada' não ficam aqui: cliente vai para espera-cliente.html,
+  profissional para contratacoes.html.
+  ELEMENTOS (ids usados pelo js/telas/servico-andamento.js):
+  - #servico-carregando / #servico-erro (+ #btn-tentar-novamente) / #servico-nao-encontrada.
+  - #servico-detalhe: #rotulo-outra-parte, #detalhe-outra-parte, #detalhe-status, #detalhe-data,
+    #detalhe-descricao, #detalhe-endereco, #servico-situacao.
+  - Contato: #btn-ligar, #btn-whatsapp, #contato-indisponivel, #link-chat.
+  - Ações (US-023): #btn-concluir (só com valor aprovado; senão #concluir-bloqueado) e
+    #btn-cancelar-contratacao (só o cliente, enquanto não aprovou o valor).
+  - Orçamento (US-022): #orcamento com #orcamento-situacao, #orcamento-observacao; cliente: #orcamento-resposta
+    (#btn-aprovar-orcamento, #btn-recusar-orcamento); profissional: #form-orcamento (#orcamento-valor,
+    #orcamento-obs, #btn-enviar-orcamento); histórico: #orcamento-historico / #orcamento-lista.
+  - Avaliação (US-025, só o cliente e só 'concluida'): #avaliacao com #avaliacao-titulo, #avaliacao-situacao;
+    #avaliacao-resumo (#avaliacao-nota-texto, #avaliacao-comentario-texto, #btn-editar-avaliacao);
+    #form-avaliacao (radios name="avaliacao-nota" em #avaliacao-notas, #erro-avaliacao-nota, #avaliacao-comentario,
+    #avaliacao-contador, #btn-enviar-avaliacao, #btn-cancelar-edicao). "#avaliacao" na URL rola até o bloco.
+  - Visual "ordem de serviço" (US-032): #servico-numero, #linha-servico (etapas) e #carimbo-concluido (+ #carimbo-data).
+  - #servico-aviso: avisos de ação. #link-inicio ("Voltar para o início") na barra do topo (DEBT-013).
+  - Scripts: Supabase CDN -> js/servicos/supabase-config.js -> js/servicos/sessao.js -> js/servicos/telefone.js ->
+    js/servicos/contratacao-comum.js -> js/telas/servico-andamento.js.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- US-036: aplica o tema claro/escuro antes da pintura; precisa ser o primeiro script -->
+    <script src="js/servicos/tema.js"></script>
+    <title>HelpMe - Serviço em andamento</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/icone-180.png">
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="assets/css/contratacao.css">
+</head>
+<body class="pagina-auth">
+
+    <main class="login-container largo ordem-servico">
+        <div class="barra-topo">
+            <a class="marca logo" href="index.html" aria-label="HelpMe, página inicial"><span class="marca-nome">helpme</span><span class="marca-ponto" aria-hidden="true">.</span></a>
+            <button type="button" class="botao-tema" data-tema-botao aria-label="Mudar o tema" hidden></button>
+            <!-- DEBT-013: "Voltar para o início" no lugar do "Sair", que era clicado por engano. O script troca o destino pelo início do papel (profissional: o painel) -->
+            <a href="home-cliente.html" id="link-inicio" class="btn btn-contorno btn-voltar-inicio">Voltar para o início</a>
+        </div>
+
+        <!-- US-032: cabeçalho de ficha; #servico-numero recebe "Solicitação nº <id>" (mesmo texto da lista) -->
+        <header class="ficha-cabecalho">
+            <div class="ficha-titulo">
+                <h1>Serviço em andamento</h1>
+                <p id="servico-numero" class="ficha-numero" hidden></p>
+            </div>
+            <p>Combine os detalhes pelo chat, telefone ou WhatsApp e marque como concluído quando terminar.</p>
+        </header>
+
+        <div id="servico-carregando" class="esqueleto" role="status">
+            <span class="visualmente-oculto">Carregando...</span>
+            <span class="esqueleto-bloco esqueleto-texto" aria-hidden="true"></span>
+            <span class="esqueleto-bloco esqueleto-ficha" aria-hidden="true"></span>
+        </div>
+
+        <div id="servico-erro" class="mensagem mensagem-erro" role="alert" hidden>
+            <p>Não foi possível carregar a contratação. Verifique sua conexão.</p>
+            <button type="button" id="btn-tentar-novamente" class="btn btn-contorno">Tentar novamente</button>
+        </div>
+
+        <div id="servico-nao-encontrada" class="mensagem mensagem-info" role="alert" hidden>
+            <p>Contratação não encontrada.</p>
+            <p><a href="contratacoes.html" class="btn-link">Ver minhas contratações</a></p>
+        </div>
+
+        <section id="servico-detalhe" class="login-form" aria-labelledby="servico-situacao" hidden>
+            <p id="servico-aviso" class="mensagem mensagem-info" role="status" tabindex="-1" hidden></p>
+
+            <!-- US-032: etapas da contratação. js/telas/servico-andamento.js marca cada <li> com
+                 data-estado="feita|atual|futura|pulada" e escreve o estado no .etapa-estado (leitor de tela). -->
+            <ol id="linha-servico" class="linha-servico" aria-label="Etapas do serviço">
+                <li data-etapa="solicitada"><span class="etapa-marca" aria-hidden="true"></span><span class="etapa-nome">Solicitada</span><span class="etapa-estado visualmente-oculto"></span></li>
+                <li data-etapa="aceita"><span class="etapa-marca" aria-hidden="true"></span><span class="etapa-nome">Aceita</span><span class="etapa-estado visualmente-oculto"></span></li>
+                <li data-etapa="valor"><span class="etapa-marca" aria-hidden="true"></span><span class="etapa-nome">Valor aprovado</span><span class="etapa-estado visualmente-oculto"></span></li>
+                <li data-etapa="concluida"><span class="etapa-marca" aria-hidden="true"></span><span class="etapa-nome">Concluída</span><span class="etapa-estado visualmente-oculto"></span></li>
+            </ol>
+
+            <p id="servico-situacao" class="situacao-contratacao"></p>
+
+            <dl class="detalhe-contratacao">
+                <div><dt id="rotulo-outra-parte">Contato</dt><dd id="detalhe-outra-parte"></dd></div>
+                <!-- US-032: carimbo decorativo ao lado do selo (o status já está no texto). Só anima quando a tela vê a conclusão acontecer. -->
+                <div><dt>Status</dt><dd class="dd-status"><span id="detalhe-status" class="badge-status"></span><span id="carimbo-concluido" class="carimbo" aria-hidden="true" hidden>Concluído<span id="carimbo-data" class="carimbo-data"></span></span></dd></div>
+                <div><dt>Data e horário desejados</dt><dd id="detalhe-data"></dd></div>
+                <div><dt>Serviço</dt><dd id="detalhe-descricao"></dd></div>
+                <div><dt>Endereço</dt><dd id="detalhe-endereco"></dd></div>
+            </dl>
+
+            <div class="acoes-contato-detalhe">
+                <a id="btn-ligar" class="btn btn-destaque" hidden>Ligar</a>
+                <a id="btn-whatsapp" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+            </div>
+            <p id="contato-indisponivel" class="dica-campo" hidden></p>
+
+            <!-- US-022: orçamento depois do aceite. Quem pode enviar/responder é o banco que decide. -->
+            <section id="orcamento" class="bloco-orcamento via-amarela" aria-labelledby="orcamento-titulo" hidden>
+                <h2 id="orcamento-titulo">Orçamento</h2>
+                <p id="orcamento-situacao" class="orcamento-situacao" role="status"></p>
+                <p id="orcamento-observacao" class="orcamento-observacao" hidden></p>
+
+                <div id="orcamento-resposta" class="acoes-orcamento" hidden>
+                    <button type="button" id="btn-aprovar-orcamento" class="btn btn-primario">Aprovar valor</button>
+                    <button type="button" id="btn-recusar-orcamento" class="btn btn-contorno">Recusar</button>
+                </div>
+
+                <form id="form-orcamento" class="form-orcamento" novalidate hidden>
+                    <div class="input-group">
+                        <label for="orcamento-valor">Valor do serviço (R$)</label>
+                        <input type="text" id="orcamento-valor" name="orcamento-valor" inputmode="decimal" autocomplete="off" maxlength="20" placeholder="Ex.: 350,00" aria-describedby="dica-orcamento-valor erro-orcamento-valor">
+                        <p id="dica-orcamento-valor" class="dica-campo">Entre R$ 1,00 e R$ 100.000,00.</p>
+                        <p id="erro-orcamento-valor" class="campo-erro" hidden></p>
+                    </div>
+                    <div class="input-group">
+                        <label for="orcamento-obs">O que está incluso <span class="opcional">(opcional)</span></label>
+                        <textarea id="orcamento-obs" name="orcamento-obs" rows="2" maxlength="200" placeholder="Ex.: inclui material e mão de obra." aria-describedby="orcamento-contador"></textarea>
+                        <p id="orcamento-contador" class="dica-campo">0 de 200 caracteres.</p>
+                    </div>
+                    <button type="submit" id="btn-enviar-orcamento" class="btn btn-primario btn-bloco">Enviar orçamento</button>
+                </form>
+
+                <details id="orcamento-historico" class="orcamento-historico" hidden>
+                    <summary>Histórico de valores</summary>
+                    <ol id="orcamento-lista"></ol>
+                </details>
+            </section>
+
+            <!-- US-025: o cliente avalia o profissional depois de concluída. Quem pode é o banco que decide (018, BR27). -->
+            <section id="avaliacao" class="bloco-orcamento bloco-avaliacao" aria-labelledby="avaliacao-titulo" hidden>
+                <h2 id="avaliacao-titulo" tabindex="-1">Avaliar profissional</h2>
+                <p id="avaliacao-situacao" class="orcamento-observacao"></p>
+
+                <div id="avaliacao-resumo" class="avaliacao-resumo" hidden>
+                    <p id="avaliacao-nota-texto" class="orcamento-situacao"></p>
+                    <p id="avaliacao-comentario-texto" class="avaliacao-comentario" hidden></p>
+                    <button type="button" id="btn-editar-avaliacao" class="btn btn-contorno">Editar avaliação</button>
+                </div>
+
+                <form id="form-avaliacao" class="form-orcamento" novalidate hidden>
+                    <fieldset id="avaliacao-notas" class="grupo-opcoes" aria-describedby="erro-avaliacao-nota">
+                        <legend>Nota, de 1 a 5 (obrigatória)</legend>
+                        <div class="notas-avaliacao">
+                            <label class="opcao"><input type="radio" name="avaliacao-nota" value="1"> 1 <span aria-hidden="true">★</span></label>
+                            <label class="opcao"><input type="radio" name="avaliacao-nota" value="2"> 2 <span aria-hidden="true">★</span></label>
+                            <label class="opcao"><input type="radio" name="avaliacao-nota" value="3"> 3 <span aria-hidden="true">★</span></label>
+                            <label class="opcao"><input type="radio" name="avaliacao-nota" value="4"> 4 <span aria-hidden="true">★</span></label>
+                            <label class="opcao"><input type="radio" name="avaliacao-nota" value="5"> 5 <span aria-hidden="true">★</span></label>
+                        </div>
+                    </fieldset>
+                    <p id="erro-avaliacao-nota" class="campo-erro" role="alert" hidden></p>
+                    <div class="input-group">
+                        <label for="avaliacao-comentario">Comentário <span class="opcional">(opcional)</span></label>
+                        <textarea id="avaliacao-comentario" name="avaliacao-comentario" rows="3" maxlength="500" placeholder="Ex.: chegou no horário e resolveu o problema." aria-describedby="avaliacao-contador"></textarea>
+                        <p id="avaliacao-contador" class="dica-campo">0 de 500 caracteres.</p>
+                    </div>
+                    <div class="acoes-orcamento">
+                        <button type="submit" id="btn-enviar-avaliacao" class="btn btn-primario">Enviar avaliação</button>
+                        <button type="button" id="btn-cancelar-edicao" class="btn btn-contorno" hidden>Cancelar edição</button>
+                    </div>
+                </form>
+            </section>
+
+            <div class="acoes">
+                <a id="link-chat" class="btn btn-contorno btn-bloco">Abrir conversa</a>
+                <!-- US-023 (BR23): concluir só com valor aprovado; o cliente cancela enquanto não aprovou. O banco confere. -->
+                <p id="concluir-bloqueado" class="dica-campo" hidden>Combine e aprove o valor antes de concluir.</p>
+                <button type="button" id="btn-concluir" class="btn btn-primario btn-bloco" hidden>Marcar como concluído</button>
+                <button type="button" id="btn-cancelar-contratacao" class="btn btn-contorno btn-bloco btn-perigo" hidden>Cancelar contratação</button>
+                <a href="contratacoes.html" class="btn-link">Ver minhas contratações</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+    <script src="js/servicos/supabase-config.js"></script>
+    <script src="js/servicos/sessao.js"></script>
+    <script src="js/servicos/telefone.js"></script>
+    <script src="js/servicos/contratacao-comum.js"></script>
+    <script src="js/telas/servico-andamento.js"></script>
+
+</body>
+</html>

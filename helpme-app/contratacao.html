@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- US-036: aplica o tema claro/escuro antes da pintura; precisa ser o primeiro script -->
+    <script src="js/servicos/tema.js"></script>
+    <title>HelpMe - Conversa da contratação</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/icone-180.png">
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="assets/css/contratacao.css">
+</head>
+<body class="pagina-auth">
+
+    <main class="login-container largo">
+        <div class="barra-topo">
+            <a class="marca logo" href="index.html" aria-label="HelpMe, página inicial"><span class="marca-nome">helpme</span><span class="marca-ponto" aria-hidden="true">.</span></a>
+            <button type="button" class="botao-tema" data-tema-botao aria-label="Mudar o tema" hidden></button>
+            <!-- DEBT-013: "Voltar para o início" no lugar do "Sair", que era clicado por engano. O script troca o destino pelo início do papel (profissional: o painel) -->
+            <a href="home-cliente.html" id="link-inicio" class="btn btn-contorno btn-voltar-inicio">Voltar para o início</a>
+        </div>
+
+        <header class="login-header">
+            <h1>Conversa da contratação</h1>
+        </header>
+
+        <p id="chat-carregando" role="status">Carregando...</p>
+
+        <div id="chat-erro" class="mensagem mensagem-erro" role="alert" hidden>
+            <p>Não foi possível carregar a conversa. Verifique sua conexão.</p>
+            <button type="button" id="btn-tentar-novamente" class="btn btn-contorno">Tentar novamente</button>
+        </div>
+
+        <div id="chat-nao-encontrada" class="mensagem mensagem-info" role="alert" hidden>
+            <p>Contratação não encontrada.</p>
+            <p><a href="contratacoes.html" class="btn-link">Ver minhas contratações</a></p>
+        </div>
+
+        <section id="chat-detalhe" class="login-form" aria-label="Conversa" hidden>
+            <div class="chat-cabecalho">
+                <p id="detalhe-outra-parte" class="chat-outra-parte"></p>
+                <span id="detalhe-status" class="badge-status"></span>
+            </div>
+
+            <p id="chat-conexao" class="mensagem mensagem-info" role="status" hidden>Reconectando. Novas mensagens podem demorar a aparecer.</p>
+
+            <p id="chat-vazio" class="dica-campo" hidden>Nenhuma mensagem ainda.</p>
+            <ol id="chat-lista" class="chat-lista" role="log" aria-label="Mensagens da conversa" tabindex="0"></ol>
+
+            <p id="chat-encerrado" class="mensagem mensagem-info" hidden></p>
+            <p id="chat-aviso" class="mensagem mensagem-erro" role="alert" hidden></p>
+
+            <form id="chat-form" class="chat-form" novalidate>
+                <div class="input-group">
+                    <label for="chat-texto">Sua mensagem</label>
+                    <textarea id="chat-texto" name="conteudo" rows="2" aria-describedby="chat-contador"></textarea>
+                    <p id="chat-contador" class="dica-campo">0/1000</p>
+                </div>
+                <button type="submit" id="btn-enviar" class="btn btn-primario btn-bloco" disabled>Enviar</button>
+            </form>
+
+            <div class="acoes">
+                <a id="link-voltar" href="contratacoes.html" class="btn-link">Voltar para a contratação</a>
+            </div>
+        </section>
+    </main>
+
+    <template id="modelo-mensagem">
+        <li class="chat-msg">
+            <p class="chat-msg-autor"></p>
+            <p class="chat-msg-texto"></p>
+            <time class="chat-msg-hora"></time>
+        </li>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+    <script src="js/servicos/supabase-config.js"></script>
+    <script src="js/servicos/sessao.js"></script>
+    <script src="js/servicos/contratacao-comum.js"></script>
+    <script src="js/telas/chat.js"></script>
+
+</body>
+</html>

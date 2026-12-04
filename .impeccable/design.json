@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T23:59:00-03:00",
+  "title": "Design System: HelpMe",
+  "extensions": {
+    "colorMeta": {
+      "salvia": {
+        "role": "primary",
+        "displayName": "Sálvia",
+        "canonical": "#2f6b4f",
+        "dark": "#8cc5a5",
+        "source": "D13, EPIC-009 (US-036)",
+        "tonalRamp": [
+          "#13221a",
+          "#1b3a2b",
+          "#24543e",
+          "#2f6b4f",
+          "#4f8a6c",
+          "#8cc5a5",
+          "#b9cfc0",
+          "#e6ede7"
+        ]
+      },
+      "salvia-escuro": {
+        "role": "primary",
+        "displayName": "Sálvia Escuro",
+        "canonical": "#24543e",
+        "dark": "#a9d4bb"
+      },
+      "salvia-claro": {
+        "role": "primary",
+        "displayName": "Sálvia Claro",
+        "canonical": "#e6ede7",
+        "dark": "#23312a"
+      },
+      "salvia-borda": {
+        "role": "primary",
+        "displayName": "Borda Sálvia",
+        "canonical": "#b9cfc0",
+        "dark": "#3d5a4a"
+      },
+      "terracota": {
+        "role": "secondary",
+        "displayName": "Terracota",
+        "canonical": "#b0502a",
+        "dark": "#e0946f",
+        "source": "D13; o spec pedia #b4532a (4,497:1 no creme), um tom abaixo fecha AA",
+        "tonalRamp": [
+          "#3a2a22",
+          "#5c2510",
+          "#8a3d1f",
+          "#b0502a",
+          "#cc7650",
+          "#e0946f",
+          "#f2c4ac",
+          "#f6e4da"
+        ]
+      },
+      "terracota-claro": {
+        "role": "secondary",
+        "displayName": "Terracota Claro",
+        "canonical": "#f6e4da",
+        "dark": "#3a2a22"
+      },
+      "sobre-terracota-claro": {
+        "role": "secondary",
+        "displayName": "Texto sobre Terracota Claro",
+        "canonical": "#5c2510",
+        "dark": "#f2c4ac"
+      },
+      "estrela": {
+        "role": "tertiary",
+        "displayName": "Estrela",
+        "canonical": "#a3501a",
+        "dark": "#e6a86a"
+      },
+      "whatsapp": {
+        "role": "tertiary",
+        "displayName": "WhatsApp",
+        "canonical": "#1b6e3f",
+        "dark": "#7fcf9f"
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#22211e",
+        "dark": "#ece8de",
+        "tonalRamp": [
+          "#171815",
+          "#22211e",
+          "#48443c",
+          "#5f5b52",
+          "#8f887a",
+          "#c9c2b2",
+          "#e4dfd3",
+          "#f6f3ec"
+        ]
+      },
+      "grafite": {
+        "role": "neutral",
+        "displayName": "Grafite",
+        "canonical": "#5f5b52",
+        "dark": "#b3ad9f"
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder",
+        "canonical": "#6c675d",
+        "dark": "#9c9689"
+      },
+      "contorno-campo": {
+        "role": "neutral",
+        "displayName": "Contorno de Campo",
+        "canonical": "#8f887a",
+        "dark": "#77786d"
+      },
+      "risco": {
+        "role": "neutral",
+        "displayName": "Risco",
+        "canonical": "#e4dfd3",
+        "dark": "#34352f"
+      },
+      "papel-creme": {
+        "role": "neutral",
+        "displayName": "Papel Creme",
+        "canonical": "#f6f3ec",
+        "dark": "#171815"
+      },
+      "superficie": {
+        "role": "neutral",
+        "displayName": "Superfície",
+        "canonical": "#fffdf8",
+        "dark": "#1f201c"
+      },
+      "superficie-2": {
+        "role": "neutral",
+        "displayName": "Superfície 2",
+        "canonical": "#efeae0",
+        "dark": "#262722"
+      },
+      "alerta-fundo": {
+        "role": "neutral",
+        "displayName": "Alerta (fundo)",
+        "canonical": "#fbefdf",
+        "dark": "#3a2c1c"
+      },
+      "alerta-texto": {
+        "role": "neutral",
+        "displayName": "Alerta (texto)",
+        "canonical": "#6b3a12",
+        "dark": "#f0c89a"
+      },
+      "erro-fundo": {
+        "role": "neutral",
+        "displayName": "Erro (fundo)",
+        "canonical": "#fbeae6",
+        "dark": "#3b1f1b"
+      },
+      "erro-texto": {
+        "role": "neutral",
+        "displayName": "Erro (texto)",
+        "canonical": "#8e2a20",
+        "dark": "#f2a79c"
+      },
+      "ok-fundo": {
+        "role": "neutral",
+        "displayName": "Ok (fundo)",
+        "canonical": "#e3efe6",
+        "dark": "#1f3327"
+      },
+      "ok-texto": {
+        "role": "neutral",
+        "displayName": "Ok (texto)",
+        "canonical": "#1f5e3a",
+        "dark": "#9fd6b2"
+      },
+      "info-fundo": {
+        "role": "neutral",
+        "displayName": "Info (fundo)",
+        "canonical": "#e4eaf1",
+        "dark": "#1e2a3a"
+      },
+      "info-texto": {
+        "role": "neutral",
+        "displayName": "Info (texto)",
+        "canonical": "#26466e",
+        "dark": "#a9c4e8"
+      },
+      "neutro-fundo": {
+        "role": "neutral",
+        "displayName": "Neutro (fundo)",
+        "canonical": "#ece8df",
+        "dark": "#2a2b27"
+      },
+      "neutro-texto": {
+        "role": "neutral",
+        "displayName": "Neutro (texto)",
+        "canonical": "#48443c",
+        "dark": "#c8c4b8"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título da página e título do hero da home (Bricolage 800)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Nome do profissional no perfil e título da ficha do serviço (Bricolage 700)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de seção e de card (Bricolage 700)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, descrições e comentários (Figtree 400)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos de campo; selos e chips em 0.75 a 0.92rem 700 (Figtree)."
+      },
+      "marca": {
+        "displayName": "Marca",
+        "purpose": "A palavra \"helpme\" com o ponto terracota (Bricolage 800)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(34, 33, 30, 0.05), 0 10px 28px -18px rgba(34, 33, 30, 0.22)",
+        "purpose": "Cards, quadro de serviços e cabeçalho do perfil."
+      },
+      {
+        "name": "suave",
+        "value": "0 1px 2px rgba(34, 33, 30, 0.05)",
+        "purpose": "Barra de topo."
+      },
+      {
+        "name": "elevada",
+        "value": "0 14px 30px -18px rgba(34, 33, 30, 0.28)",
+        "purpose": "Card clicável no hover."
+      },
+      {
+        "name": "flutuante",
+        "value": "0 18px 36px -22px rgba(34, 33, 30, 0.35)",
+        "purpose": "Painel do menu ☰ e blocos em destaque."
+      },
+      {
+        "name": "botao",
+        "value": "0 1px 1px rgba(34, 33, 30, 0.12), 0 4px 10px -4px rgba(34, 33, 30, 0.22)",
+        "purpose": "Todos os botões em repouso."
+      },
+      {
+        "name": "botao-apertado",
+        "value": "0 1px 1px rgba(34, 33, 30, 0.16)",
+        "purpose": "Botão pressionado (:active), junto com translateY(1px)."
+      },
+      {
+        "name": "barra-baixo",
+        "value": "0 -6px 18px -10px rgba(34, 33, 30, 0.22)",
+        "purpose": "Barra de abas e barra de contato do celular."
+      },
+      {
+        "name": "anel-foco-campo",
+        "value": "0 0 0 3px rgba(47, 107, 79, 0.28)",
+        "purpose": "Foco de campos de formulário."
+      }
+    ],
+    "motion": [
+      {
+        "name": "botao",
+        "value": "background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s",
+        "purpose": "Hover e pressionar dos botões."
+      },
+      {
+        "name": "tema",
+        "value": "background 0.15s, border-color 0.15s, color 0.15s",
+        "purpose": "Botão de tema ☾/☀."
+      },
+      {
+        "name": "carimbar",
+        "value": "0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25)",
+        "purpose": "Carimbo 'Concluído', só quando a tela vê a conclusão."
+      },
+      {
+        "name": "esqueleto-brilho",
+        "value": "1.4s ease-in-out infinite",
+        "purpose": "Brilho dos blocos de carregamento."
+      },
+      {
+        "name": "reduzir-movimento",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Desliga animações, transições e deslocamentos no app inteiro."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "estreito",
+        "value": "400px"
+      },
+      {
+        "name": "ficha",
+        "value": "520px"
+      },
+      {
+        "name": "abas-do-logado",
+        "value": "760px"
+      },
+      {
+        "name": "menu-celular",
+        "value": "860px"
+      },
+      {
+        "name": "perfil-2-colunas",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal da tela (Entrar, Aprovar valor, Cadastrar-se).",
+      "html": "<button class=\"ds-btn ds-btn-primario\">Aprovar valor</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.75rem 1.25rem; border: 1px solid transparent; border-radius: 10px; font-family: 'Figtree', system-ui, sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 1px 1px rgba(34,33,30,0.12), 0 4px 10px -4px rgba(34,33,30,0.22); transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s; } .ds-btn:active { transform: translateY(1px); box-shadow: 0 1px 1px rgba(34,33,30,0.16); } .ds-btn:focus-visible { outline: 3px solid #2f6b4f; outline-offset: 2px; } .ds-btn-primario { background: #2f6b4f; color: #ffffff; } .ds-btn-primario:hover { background: #24543e; }"
+    },
+    {
+      "name": "Botão de contorno",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ação secundária (Recusar, Voltar para o início, Abrir conversa).",
+      "html": "<button class=\"ds-btn ds-btn-contorno\">Recusar</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.75rem 1.25rem; border: 1px solid transparent; border-radius: 10px; font-family: 'Figtree', system-ui, sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 1px 1px rgba(34,33,30,0.12), 0 4px 10px -4px rgba(34,33,30,0.22); transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s; } .ds-btn:active { transform: translateY(1px); box-shadow: 0 1px 1px rgba(34,33,30,0.16); } .ds-btn:focus-visible { outline: 3px solid #2f6b4f; outline-offset: 2px; } .ds-btn-contorno { background: #fffdf8; border-color: #8f887a; color: #24543e; } .ds-btn-contorno:hover { border-color: #2f6b4f; }"
+    },
+    {
+      "name": "Botão de tema",
+      "kind": "button",
+      "refersTo": "button-theme",
+      "description": "Troca entre claro e escuro; o rótulo diz para qual tema vai.",
+      "html": "<button class=\"ds-tema\" aria-label=\"Mudar para o tema escuro\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z\"/></svg></button>",
+      "css": ".ds-tema { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #e4dfd3; border-radius: 999px; background: #fffdf8; color: #22211e; cursor: pointer; } .ds-tema:hover { background: #efeae0; border-color: #8f887a; } .ds-tema:focus-visible { outline: 3px solid #2f6b4f; outline-offset: 2px; }"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo com rótulo; contorno visível na superfície e anel verde no foco.",
+      "html": "<label class=\"ds-campo\"><span class=\"ds-rotulo\">E-mail</span><input class=\"ds-input\" type=\"email\" placeholder=\"seu@email.com\"></label>",
+      "css": ".ds-campo { display: grid; gap: 0.4rem; font-family: 'Figtree', system-ui, sans-serif; } .ds-rotulo { font-size: 0.9rem; font-weight: 600; color: #22211e; } .ds-input { width: 100%; padding: 0.75rem 0.9rem; border: 1px solid #8f887a; border-radius: 10px; background: #fffdf8; color: #22211e; font: inherit; caret-color: #2f6b4f; } .ds-input::placeholder { color: #6c675d; } .ds-input:focus { outline: none; border-color: #2f6b4f; box-shadow: 0 0 0 3px rgba(47,107,79,0.28); }"
+    },
+    {
+      "name": "Chip de serviço",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Categoria do profissional: sigla na cor da categoria e visto verde.",
+      "html": "<span class=\"ds-chip\"><span class=\"ds-chip-sigla\" style=\"background:#13695f\">EN</span>Encanador</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.7rem 0.3rem 0.3rem; border: 1px solid #b9cfc0; border-radius: 999px; background: #e6ede7; color: #24543e; font-family: 'Figtree', system-ui, sans-serif; font-size: 0.92rem; font-weight: 600; } .ds-chip-sigla { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #ffffff; font-size: 0.78rem; font-weight: 700; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Container na Superfície com borda Risco e sombra longa e suave; não reage ao hover se não for link.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-card-titulo\">Sobre</h3><p class=\"ds-card-texto\">Atendo emergências de encanamento e elétrica na Serra.</p></article>",
+      "css": ".ds-card { padding: 1.25rem 1.4rem; border: 1px solid #e4dfd3; border-radius: 16px; background: #fffdf8; box-shadow: 0 1px 2px rgba(34,33,30,0.05), 0 10px 28px -18px rgba(34,33,30,0.22); font-family: 'Figtree', system-ui, sans-serif; } .ds-card-titulo { margin: 0 0 0.85rem; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.05rem; font-weight: 700; color: #22211e; } .ds-card-texto { margin: 0; line-height: 1.55; color: #22211e; }"
+    },
+    {
+      "name": "Barra de topo",
+      "kind": "navigation",
+      "refersTo": "top-bar",
+      "description": "Páginas de diretório: marca, links do papel, Entrar + Cadastrar-se ou Sair, e o botão de tema. No celular, menu ☰.",
+      "html": "<header class=\"ds-topo\"><a class=\"ds-marca\" href=\"#\">helpme<span>.</span></a><nav class=\"ds-links\"><a class=\"ds-ativo\" href=\"#\">Início</a></nav><a class=\"ds-entrar\" href=\"#\">Entrar</a><a class=\"ds-btn ds-btn-primario\" href=\"#\">Cadastrar-se</a></header>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.75rem 1.25rem; border: 1px solid transparent; border-radius: 10px; font-family: 'Figtree', system-ui, sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 1px 1px rgba(34,33,30,0.12), 0 4px 10px -4px rgba(34,33,30,0.22); transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s; } .ds-btn:active { transform: translateY(1px); box-shadow: 0 1px 1px rgba(34,33,30,0.16); } .ds-btn:focus-visible { outline: 3px solid #2f6b4f; outline-offset: 2px; } .ds-btn-primario { background: #2f6b4f; color: #ffffff; text-decoration: none; } .ds-topo { display: flex; align-items: center; gap: 0.75rem; min-height: 68px; padding: 0.5rem 1.5rem; background: #fffdf8; border-bottom: 1px solid #e4dfd3; box-shadow: 0 1px 2px rgba(34,33,30,0.05); font-family: 'Figtree', system-ui, sans-serif; } .ds-marca { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.035em; color: #22211e; text-decoration: none; } .ds-marca span { color: #b0502a; } .ds-links { display: flex; gap: 0.25rem; margin-right: auto; } .ds-links a, .ds-entrar { display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 0.9rem; border-radius: 999px; font-weight: 600; color: #5f5b52; text-decoration: none; } .ds-links a.ds-ativo { background: #e6ede7; color: #24543e; }"
+    },
+    {
+      "name": "Selo Verificado",
+      "kind": "custom",
+      "description": "Selo do cabeçalho do perfil; verdadeiro para todo perfil público (só aprovados aparecem).",
+      "html": "<span class=\"ds-selo\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z\"/><path d=\"M8.5 12l2.5 2.5 4.5-5\"/></svg>Verificado</span>",
+      "css": ".ds-selo { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.65rem 0.2rem 0.5rem; border: 1px solid #b9cfc0; border-radius: 999px; background: #e6ede7; color: #24543e; font-family: 'Figtree', system-ui, sans-serif; font-size: 0.8rem; font-weight: 700; }"
+    },
+    {
+      "name": "Linha do serviço",
+      "kind": "custom",
+      "description": "Etapas Solicitada → Aceita → Valor aprovado → Concluída; a atual tem anel e aria-current.",
+      "html": "<ol class=\"ds-etapas\"><li class=\"ds-feita\"><span class=\"ds-marca-etapa\">✓</span>Solicitada</li><li class=\"ds-feita\"><span class=\"ds-marca-etapa\">✓</span>Aceita</li><li class=\"ds-atual\" aria-current=\"step\"><span class=\"ds-marca-etapa\">3</span>Valor aprovado</li><li><span class=\"ds-marca-etapa\">4</span>Concluída</li></ol>",
+      "css": ".ds-etapas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; font-family: 'Figtree', system-ui, sans-serif; } .ds-etapas li { position: relative; display: flex; flex-direction: column; gap: 8px; padding-right: 6px; font-size: 0.9rem; font-weight: 600; color: #5f5b52; } .ds-etapas li:not(:last-child)::after { content: ''; position: absolute; top: 13px; left: 30px; right: 2px; height: 3px; border-radius: 2px; background: #e4dfd3; } .ds-etapas li.ds-feita:not(:last-child)::after { background: #2f6b4f; } .ds-marca-etapa { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid #e4dfd3; border-radius: 50%; background: #fffdf8; font-size: 0.85rem; font-weight: 800; color: #5f5b52; } .ds-feita { color: #22211e; } .ds-feita .ds-marca-etapa { border-color: #2f6b4f; background: #2f6b4f; color: #ffffff; } .ds-atual { color: #24543e; font-weight: 700; } .ds-atual .ds-marca-etapa { border-color: #2f6b4f; color: #2f6b4f; box-shadow: 0 0 0 4px #e6ede7; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Talão de Serviço",
+    "overview": "O HelpMe trata cada contratação como o talão de ordem de serviço que encanadores, eletricistas e chaveiros usam no balcão e na obra: um número, etapas que avançam, linhas de formulário, a via de cópia que fica com o cliente e o carimbo de \"Concluído\". Esse objeto organiza a interface.\n\nA identidade é **Sálvia & Terracota** (D13, EPIC-009): um verde-sálvia calmo para agir e um terracota quente como apoio, sobre papel creme. Moderna, minimalista e elegante, sem \"cara de IA\": nada neon, nada de degradê roxo, nada de vidro decorativo. O clima é **confiável, direto e acolhedor**.\n\nO app tem tema claro e escuro. O escuro é grafite quente (nunca preto puro), com o verde e o terracota clareados para manter o contraste.",
+    "keyCharacteristics": [
+      "Fundo papel creme (`#f6f3ec`), superfícies quase brancas (`#fffdf8`) e texto em tinta quente (`#22211e`).",
+      "Verde-sálvia (`#2f6b4f`) na ação principal, nos links, no foco e nas palavras de destaque; terracota só como apoio.",
+      "Títulos em Bricolage Grotesque e texto em Figtree.",
+      "Componentes táteis: botões com 44px ou mais que afundam ao pressionar; sombras longas e suaves.",
+      "O talão (etapas, ficha com linhas, via de cópia, carimbo) é a assinatura das telas de serviço.",
+      "Estado nunca só pela cor: o texto sempre diz o estado."
+    ],
+    "rules": [
+      {
+        "name": "The Sage-Acts Rule",
+        "body": "O verde-sálvia é a cor de agir: uma ação principal por bloco. O terracota nunca é botão principal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Text-Tells-State Rule",
+        "body": "Selos, etapas e carimbos têm o estado escrito; a cor só reforça.",
+        "section": "colors"
+      },
+      {
+        "name": "The Category Ink Rule",
+        "body": "A sigla sobre a cor da categoria nunca tem cor fixa: pintarSigla() escolhe branco ou Tinta, também no escuro.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Themes Rule",
+        "body": "Toda cor nova entra nos dois blocos do global.css e passa no epic009_tokens.mjs antes do merge.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Bricolage só em títulos e na marca; todo o resto em Figtree. Ênfase vem do peso e do tamanho.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Hard-Shadow Rule",
+        "body": "Toda sombra tem desfoque. Sombra dura (`4px 4px 0`) não pertence ao HelpMe.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Press Rule",
+        "body": "Um botão afunda 1px e perde sombra ao ser pressionado; cards clicáveis sobem e ganham sombra no hover (só com mouse).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar o Sálvia (#2f6b4f) com texto branco na ação principal de cada tela.",
+      "**Do** declarar toda cor nova nos dois temas, como variável do `global.css`, e rodar o `epic009_tokens.mjs`.",
+      "**Do** escrever o estado em todo selo, etapa e carimbo; a cor só reforça.",
+      "**Do** manter todo alvo de toque com 44px ou mais e nenhuma rolagem horizontal em 360px, nos dois temas.",
+      "**Do** desligar toda animação e transição com `prefers-reduced-motion: reduce`.",
+      "**Do** usar os blocos de carregamento (`.esqueleto-bloco`) no formato do conteúdo, com \"Carregando...\" para o leitor de tela."
+    ],
+    "donts": [
+      "**Don't** usar cor neon, degradê roxo/azul ou vidro decorativo (`backdrop-filter` como enfeite).",
+      "**Don't** usar o Terracota como botão principal.",
+      "**Don't** usar preto puro (#000) no tema escuro: o fundo é grafite quente (#171815).",
+      "**Don't** fixar a cor do texto de uma sigla de categoria: use `pintarSigla()`.",
+      "**Don't** usar sombra dura sem desfoque.",
+      "**Don't** criar uma terceira família de fonte.",
+      "**Don't** mostrar selo ou dado que o banco não confirma (por exemplo, \"disponível agora\").",
+      "**Don't** fazer card que não é link reagir ao hover."
+    ]
+  }
+}

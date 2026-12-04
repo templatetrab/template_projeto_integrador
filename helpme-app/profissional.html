@@ -1,0 +1,262 @@
+<!--
+  TELA: Perfil do profissional (profissional.html?id=<uuid>&categoria=<slug>) — PÚBLICA, não exige login.
+  OBJETIVO: Mostrar o perfil completo de um profissional APROVADO e os botões "Ligar" e "WhatsApp" (US-003 / HU02-HU03).
+  ELEMENTOS (ids usados pelo js/telas/perfil-profissional.js):
+  - Menu da barra de topo (US-036) montado por js/telas/navegacao.js (DEBT-009) a partir de uma lista única: visitante vê
+    "Entrar"; cliente vê "Minhas contratações" e "Meu perfil"; profissional vê "Meu painel", "Editar meu perfil"
+    e o perfil público; admin vê "Meu painel". [data-menu-conta] vira "Entrar" ou #btn-sair.
+  - #link-voltar volta para a lista da categoria de origem (?categoria=) ou para a home; no próprio perfil do
+    profissional logado, volta para o painel dele. data-voltar-historico: se a entrada anterior da aba é o
+    destino, usa o histórico (js/telas/navegacao.js).
+  - #aviso-perfil-proprio: aparece quando o profissional logado abre o próprio perfil (é assim que o cliente o vê).
+  - #perfil-profissional: #perfil-nome, #perfil-iniciais, #perfil-local, #perfil-nota, #perfil-categorias
+    (chips do <template id="modelo-chip-categoria">), #perfil-descricao.
+  - Avaliações (US-026): #avaliacoes-carregando, #avaliacoes-vazio, #avaliacoes-erro (+ #btn-recarregar-avaliacoes),
+    #lista-avaliacoes (itens do <template id="modelo-avaliacao">) e #avaliacoes-limite (mais de 20).
+    D11 (migration 021): nota e estrelas são públicas; comentário e autor só para quem tem conta. O visitante
+    vê a lista só com estrelas e data, e #avaliacoes-entrar (+ #link-entrar-avaliacoes, que volta para este
+    perfil depois do login).
+  - #btn-ligar (tel:) e #btn-whatsapp (wa.me, nova aba). Cada botão some se o número for inválido;
+    #contato-indisponivel aparece se os dois sumirem.
+  - #acoes-contratacao: recebe o link "Contratar" (US-007), criado pelo JS para visitante e cliente.
+    Profissional e admin não veem (BR10), e ninguém o vê no próprio perfil. Leva a solicitar-pedido.html?profissional=<id>.
+  - Estados: #perfil-carregando, #perfil-erro (+ #btn-tentar-novamente) e #perfil-nao-encontrado.
+  - Layout bento (US-034): .perfil-hero (faixa, avatar, selo "Verificado"), .perfil-grade com .perfil-contato
+    (sticky à direita no computador; no celular, Ligar/WhatsApp numa barra fixa embaixo) e .perfil-principal.
+    #perfil-carregando, #avaliacoes-carregando, #avaliacoes-vazio e #contato-indisponivel têm conteúdo próprio
+    (blocos de carregamento, ícones); o JS só liga e desliga o hidden deles.
+  - Dados lidos SÓ da view 'profissionais_publicos' (nunca da tabela 'profissionais').
+  - Scripts no final: Supabase CDN -> js/servicos/supabase-config.js -> js/servicos/categorias.js -> js/servicos/telefone.js -> js/servicos/sessao.js -> js/telas/navegacao.js -> js/telas/perfil-profissional.js.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- US-036: aplica o tema claro/escuro antes da pintura; precisa ser o primeiro script -->
+    <script src="js/servicos/tema.js"></script>
+    <title>HelpMe - Perfil do profissional</title>
+
+    <!-- Fontes (mesmas dos protótipos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/icone-180.png">
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/topo.css">
+</head>
+<body class="painel pagina-topo perfil-pagina">
+
+    <!-- Barra de topo (US-036). O que está aqui é o que fica sem JS: marca, Início e Entrar.
+         js/telas/navegacao.js monta os links do papel em [data-menu-papel] (ITENS_MENU) e troca
+         [data-menu-conta] por "Entrar" + "Cadastrar-se" (visitante) ou pelo botão "Sair" (#btn-sair).
+         No celular, o painel #menu-principal abre pelo botão ☰; cliente e profissional logados
+         têm a barra de abas embaixo (US-032). -->
+    <header class="topo">
+        <div class="topo-conteudo">
+            <a class="marca" href="index.html" aria-label="HelpMe, página inicial"><span class="marca-nome">helpme</span><span class="marca-ponto" aria-hidden="true">.</span></a>
+
+            <div class="topo-painel" id="menu-principal">
+                <nav class="topo-links" data-menu-papel aria-label="Principal">
+                    <a href="index.html" class="menu-item">Início</a>
+                </nav>
+                <a href="entrar.html" class="menu-item menu-sair" data-menu-conta>Entrar</a>
+            </div>
+
+            <button type="button" class="botao-tema" data-tema-botao aria-label="Mudar o tema" hidden></button>
+            <button type="button" class="botao-menu" data-menu-abrir aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" hidden>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="conteudo conteudo-perfil">
+        <!-- O JS troca o href/texto: lista da categoria de origem, painel (no próprio perfil) ou home -->
+        <a href="home-cliente.html" id="link-voltar" class="link-voltar link-voltar-pilula" data-voltar-historico>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <span id="texto-voltar">Voltar para as categorias</span>
+        </a>
+
+        <!-- Enquanto a consulta ao banco não termina: blocos no formato do perfil (US-034).
+             O texto fica para o leitor de tela (role="status"); o JS só liga e desliga o hidden. -->
+        <div id="perfil-carregando" class="perfil-esqueleto" role="status">
+            <span class="visualmente-oculto">Carregando perfil...</span>
+            <div class="esqueleto-bloco esqueleto-hero" aria-hidden="true"></div>
+            <div class="perfil-grade" aria-hidden="true">
+                <div class="esqueleto-bloco esqueleto-card perfil-esqueleto-contato"></div>
+                <div class="esqueleto perfil-esqueleto-principal">
+                    <div class="esqueleto-bloco esqueleto-card"></div>
+                    <div class="esqueleto-bloco esqueleto-card"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Perfil (preenchido pelo js/telas/perfil-profissional.js só com textContent) -->
+        <article id="perfil-profissional" class="perfil-profissional perfil-bento" aria-labelledby="perfil-nome" hidden>
+            <!-- Só no próprio perfil do profissional logado (o JS mostra) — DEBT-009 -->
+            <p id="aviso-perfil-proprio" class="aviso-perfil-proprio" hidden>
+                Este é o seu perfil público: é assim que os clientes veem você.
+                <a href="completar-perfil.html">Editar meu perfil</a>
+            </p>
+
+            <!-- Cabeçalho: faixa verde, avatar sobreposto, identificação e selo (US-034) -->
+            <header class="perfil-hero">
+                <div class="perfil-hero-faixa" aria-hidden="true"></div>
+                <div class="perfil-hero-corpo">
+                    <span id="perfil-iniciais" class="avatar-categoria perfil-avatar" aria-hidden="true"></span>
+                    <div class="perfil-identificacao">
+                        <!-- Verdadeiro para todo perfil público: a view só mostra profissionais aprovados -->
+                        <p class="selo-verificado">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+                            Verificado<span class="visualmente-oculto"> pela triagem e por um administrador do HelpMe</span>
+                        </p>
+                        <h1 id="perfil-nome"></h1>
+                        <p class="card-endereco perfil-local">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                            <span id="perfil-local"></span>
+                        </p>
+                        <p class="perfil-nota-linha">
+                            <svg class="perfil-nota-icone" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+                            <span id="perfil-nota" class="perfil-nota"></span>
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Grade: contato vem primeiro no HTML (urgência); no computador ele vai para a coluna da direita -->
+            <div class="perfil-grade">
+                <section class="perfil-secao perfil-contato" aria-labelledby="titulo-contato">
+                    <h2 id="titulo-contato">Contato</h2>
+                    <!-- No celular, os dois botões viram uma barra fixa embaixo (CSS). -->
+                    <div class="acoes-contato">
+                        <a id="btn-ligar" class="btn-contato btn-contato-ligar" hidden>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+                            Ligar
+                        </a>
+                        <a id="btn-whatsapp" class="btn-contato btn-contato-whatsapp" target="_blank" rel="noopener noreferrer" hidden>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+                            WhatsApp
+                        </a>
+                    </div>
+                    <div id="contato-indisponivel" class="estado-suave" hidden>
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8"/><path d="M3 3l18 18"/></svg>
+                        <p>Este profissional ainda não cadastrou um telefone válido.</p>
+                    </div>
+
+                    <!-- US-007: o link "Contratar" é criado aqui pelo JS (só para visitante e cliente).
+                         Vazio, o container some (.acoes-contratacao:empty). -->
+                    <div id="acoes-contratacao" class="acoes-contratacao"></div>
+                </section>
+
+                <div class="perfil-principal">
+                    <section class="perfil-secao" aria-labelledby="titulo-categorias">
+                        <h2 id="titulo-categorias">Serviços</h2>
+                        <ul id="perfil-categorias" class="lista-chips"></ul>
+                    </section>
+
+                    <section class="perfil-secao" aria-labelledby="titulo-sobre">
+                        <h2 id="titulo-sobre">Sobre</h2>
+                        <p id="perfil-descricao" class="perfil-descricao"></p>
+                    </section>
+
+                    <!-- US-026: avaliações (função avaliacoes_do_profissional, só o primeiro nome do autor; comentário e autor
+                         só para logado, D11). Carregam depois do perfil: se falharem, só esta seção avisa. -->
+                    <section class="perfil-secao" aria-labelledby="titulo-avaliacoes">
+                        <h2 id="titulo-avaliacoes">Avaliações</h2>
+                        <div id="avaliacoes-carregando" class="esqueleto" role="status">
+                            <span class="visualmente-oculto">Carregando avaliações...</span>
+                            <div class="esqueleto-bloco esqueleto-avaliacao" aria-hidden="true"></div>
+                            <div class="esqueleto-bloco esqueleto-avaliacao" aria-hidden="true"></div>
+                        </div>
+                        <div id="avaliacoes-vazio" class="estado-suave" hidden>
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+                            <p>Este profissional ainda não foi avaliado.</p>
+                        </div>
+                        <div id="avaliacoes-erro" class="estado-suave estado-suave-erro" role="alert" hidden>
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+                            <p>Não foi possível carregar as avaliações.</p>
+                            <button type="button" id="btn-recarregar-avaliacoes" class="btn-secundario">Tentar de novo</button>
+                        </div>
+                        <ol id="lista-avaliacoes" class="lista-avaliacoes" hidden></ol>
+                        <p id="avaliacoes-limite" class="subtitulo" hidden></p>
+                        <!-- D11 (DEBT-015): o visitante vê só estrelas e data; o JS mostra o convite e põe o ?voltar= no link. -->
+                        <div id="avaliacoes-entrar" class="estado-suave" hidden>
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                            <p>
+                                Os comentários e quem avaliou aparecem para quem tem conta no HelpMe.
+                                <a id="link-entrar-avaliacoes" href="entrar.html">Entre para ver os comentários</a>
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </article>
+
+        <!-- Erro ao consultar o Supabase -->
+        <div id="perfil-erro" class="feed-vazio" role="alert" hidden>
+            <div class="feed-vazio-icone">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+            </div>
+            <h2>Não foi possível carregar o perfil</h2>
+            <p>Verifique sua conexão com a internet e tente novamente.</p>
+            <button type="button" id="btn-tentar-novamente" class="btn-secundario">Tentar novamente</button>
+        </div>
+
+        <!-- id ausente, inexistente ou de profissional não aprovado -->
+        <div id="perfil-nao-encontrado" class="feed-vazio" hidden>
+            <div class="feed-vazio-icone">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </div>
+            <h1 class="titulo-estado">Profissional não encontrado</h1>
+            <p>Este perfil não existe ou não está disponível no momento.</p>
+            <a href="home-cliente.html" id="link-voltar-nao-encontrado" class="btn-secundario" data-voltar-historico>Voltar para as categorias</a>
+        </div>
+    </main>
+
+    <!-- Modelo de chip de categoria (cor e sigla vêm da tabela 'categorias') -->
+    <!-- Uma avaliação (US-026). Tudo preenchido por textContent. -->
+    <template id="modelo-avaliacao">
+        <li class="item-avaliacao">
+            <p class="item-avaliacao-topo">
+                <span class="item-avaliacao-estrelas" role="img"></span>
+                <span class="item-avaliacao-autor"></span>
+                <time class="item-avaliacao-data"></time>
+            </p>
+            <p class="item-avaliacao-comentario"></p>
+        </li>
+    </template>
+
+    <template id="modelo-chip-categoria">
+        <li class="chip-categoria">
+            <span class="chip-categoria-sigla" aria-hidden="true"></span>
+            <span class="chip-categoria-nome"></span>
+        </li>
+    </template>
+
+    <!-- 1. Biblioteca do Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+
+    <!-- 2. Chaves públicas e cliente (supabaseClient) -->
+    <script src="js/servicos/supabase-config.js"></script>
+
+    <!-- 3. Categorias (cor/sigla/nome dos chips) -->
+    <script src="js/servicos/categorias.js"></script>
+
+    <!-- 4. Normalização de telefone e links tel:/wa.me -->
+    <script src="js/servicos/telefone.js"></script>
+
+    <!-- 5. Sessão e papel de quem está vendo (lerPapel) -->
+    <script src="js/servicos/sessao.js"></script>
+
+    <!-- 5b. Menu por papel e "Voltar" pelo histórico (DEBT-009) -->
+    <script src="js/telas/navegacao.js"></script>
+
+    <!-- 6. Lógica desta página -->
+    <script src="js/telas/perfil-profissional.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,654 @@
+/* ==========================================
+   CONTRATAÇÃO (contratacao.css) — Fluxo 3
+   Estilos das telas de contratação (solicitar-pedido.html, contratacoes.html,
+   espera-cliente.html, servico-andamento.html e contratacao.html). Carregar DEPOIS de global.css e auth.css/dashboard.css.
+   Cores e fontes vêm só das variáveis de global.css (DEBT-014).
+   ========================================== */
+
+/* O global.css estiliza text/email/tel/date, mas não datetime-local. */
+input[type="datetime-local"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-branco);
+    color: var(--cor-texto);
+    font: inherit;
+}
+
+/* Cartão com o profissional que está sendo contratado */
+.resumo-profissional {
+    padding: 12px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-primaria-clara);
+}
+
+.resumo-profissional p {
+    margin: 0;
+}
+
+.resumo-profissional .resumo-nome {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.resumo-profissional .resumo-local {
+    color: var(--cor-texto-suave);
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   LISTA DE CONTRATAÇÕES (contratacoes.html) — reaproveita .grade-pedidos,
+   .card-pedido, .btn-aceitar e .badge-status do dashboard.css
+   ========================================== */
+.grupo-contratacoes {
+    margin-bottom: 2rem;
+}
+
+.grupo-contratacoes h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1.15rem;
+    color: var(--cor-texto);
+}
+
+.contador-grupo {
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+}
+
+.card-numero {
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.acoes-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.acoes-card:empty {
+    display: none;
+}
+
+.acoes-card .btn-aceitar,
+.btn-recusar {
+    flex: 1;
+    min-height: 44px;
+}
+
+.btn-recusar {
+    padding: 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background: var(--cor-branco);
+    color: var(--cor-erro-texto);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-recusar:hover {
+    border-color: var(--cor-erro-texto);
+}
+
+.btn-recusar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.aviso-lista {
+    margin: 0 0 1rem;
+    padding: 12px 14px;
+    border: 1px solid var(--cor-primaria-borda);
+    border-radius: var(--raio);
+    background: var(--cor-primaria-clara);
+    color: var(--cor-primaria-escura);
+    font-weight: 600;
+}
+
+/* Selos dos status da contratação (texto escuro sobre fundo claro: contraste AA) */
+.status-solicitada { background: var(--cor-alerta-fundo); color: var(--cor-alerta-texto); }
+.status-aceita     { background: var(--cor-info-fundo); color: var(--cor-info-texto); }
+.status-concluida  { background: var(--cor-ok-fundo); color: var(--cor-ok-texto); }
+.status-recusada,
+.status-cancelada  { background: var(--cor-neutro-fundo); color: var(--cor-neutro-texto); }
+
+/* Situação do orçamento no card (US-024). Mesmas cores dos selos: laranja = a vez é de quem
+   está vendo; azul = espera a outra parte; verde = valor aprovado. */
+.card-orcamento {
+    align-self: flex-start;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.orcamento-sua-vez   { background: var(--cor-alerta-fundo); color: var(--cor-alerta-texto); }
+.orcamento-esperando { background: var(--cor-info-fundo); color: var(--cor-info-texto); }
+.orcamento-aprovado  { background: var(--cor-ok-fundo); color: var(--cor-ok-texto); }
+
+/* ==========================================
+   DETALHE DA CONTRATAÇÃO (espera-cliente.html e servico-andamento.html)
+   ========================================== */
+.situacao-contratacao {
+    margin: 0;
+    font-weight: 600;
+    color: var(--cor-primaria-escura);
+}
+
+.detalhe-contratacao {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-branco);
+}
+
+.detalhe-contratacao dt {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+}
+
+.detalhe-contratacao dd {
+    margin: 2px 0 0;
+    overflow-wrap: anywhere;
+}
+
+/* Selo de status nas telas sem dashboard.css (mesmo visual do .badge-status de lá) */
+.pagina-auth .badge-status {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.acoes-contato-detalhe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.acoes-contato-detalhe .btn {
+    flex: 1 1 140px;
+}
+
+.acoes-contato-detalhe:not(:has(.btn:not([hidden]))) {
+    display: none;
+}
+
+/* Verde escuro (e não o #25D366 da marca) para o texto branco ter contraste AA */
+.btn-whatsapp {
+    background: var(--cor-whatsapp);
+    color: var(--cor-sobre-whatsapp);
+}
+
+.btn-whatsapp:hover {
+    background: var(--cor-whatsapp-escura);
+}
+
+.btn-perigo {
+    color: var(--cor-erro-texto);
+}
+
+.btn-perigo:hover {
+    border-color: var(--cor-erro-texto);
+}
+
+/* Link "Acompanhar" / "Ver contato" nos cards da lista */
+.link-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 44px;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--cor-primaria);
+    border-radius: 8px;
+    background: var(--cor-branco);
+    color: var(--cor-primaria);
+    font-weight: 700;
+    box-shadow: var(--sombra-botao);
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.link-card:active {
+    transform: translateY(1px);
+    box-shadow: var(--sombra-botao-apertado);
+}
+
+.link-card:hover {
+    background: var(--cor-primaria-clara);
+}
+
+/* ==========================================
+   CHAT DA CONTRATAÇÃO (contratacao.html) — US-010
+   ========================================== */
+.chat-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.chat-outra-parte {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    color: var(--cor-primaria-escura);
+    overflow-wrap: anywhere;
+}
+
+.chat-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 200px;
+    max-height: min(55vh, 440px);
+    margin: 0;
+    padding: 12px;
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-fundo);
+}
+
+.chat-lista:focus-visible {
+    outline: 3px solid var(--cor-primaria-escura);
+    outline-offset: 2px;
+}
+
+.chat-msg {
+    align-self: flex-start;
+    max-width: 85%;
+    padding: 8px 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-branco);
+}
+
+.chat-msg-minha {
+    align-self: flex-end;
+    border-color: var(--cor-primaria-borda);
+    background: var(--cor-primaria-clara);
+}
+
+.chat-msg-autor {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cor-primaria-escura);
+}
+
+/* pre-wrap mantém as quebras de linha; anywhere impede rolagem horizontal com texto sem espaços */
+.chat-msg-texto {
+    margin: 2px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chat-msg-hora {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--cor-texto-suave);
+}
+
+.chat-form {
+    display: grid;
+    gap: 10px;
+}
+
+.chat-form .input-group textarea {
+    min-height: 72px;
+}
+
+.chat-contador-excedido {
+    color: var(--cor-erro-texto);
+    font-weight: 700;
+}
+
+/* ==========================================
+   ORÇAMENTO (US-022) — servico-andamento.html
+   ========================================== */
+.bloco-orcamento {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-branco);
+}
+
+.bloco-orcamento h2 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.orcamento-situacao {
+    margin: 0;
+    font-weight: 700;
+    color: var(--cor-primaria-escura);
+    overflow-wrap: anywhere;
+}
+
+.orcamento-observacao {
+    margin: 0;
+    color: var(--cor-texto-suave);
+    overflow-wrap: anywhere;
+}
+
+.acoes-orcamento {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.acoes-orcamento .btn {
+    flex: 1 1 140px;
+    min-height: 44px;
+}
+
+.form-orcamento {
+    display: grid;
+    gap: 12px;
+}
+
+.orcamento-historico summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+.orcamento-historico ol {
+    margin: 4px 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 6px;
+    color: var(--cor-texto-suave);
+}
+
+
+/* ==========================================
+   AVALIAÇÃO (US-025) — servico-andamento.html
+   Reaproveita .bloco-orcamento, .grupo-opcoes e .opcao (auth.css: 44px e foco visível).
+   ========================================== */
+.notas-avaliacao {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); /* colunas iguais; em 360px cabem 4 + 1 */
+    gap: 6px;
+}
+
+.notas-avaliacao .opcao {
+    min-width: 44px;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 6px;
+    font-weight: 700;
+}
+
+.notas-avaliacao .opcao input {
+    width: 18px;
+    height: 18px;
+}
+
+.avaliacao-resumo {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+}
+
+.avaliacao-resumo .btn {
+    min-height: 44px;
+}
+
+.estrelas-avaliacao {
+    color: var(--cor-estrela); /* contraste 5,6:1 no branco; o limão da marca (#bafc00) fica em 1,2:1 no branco */
+    letter-spacing: 1px;
+}
+
+.avaliacao-comentario {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   VISUAL "ORDEM DE SERVIÇO" (US-032) — servico-andamento.html
+   A tela vira uma ficha de talão: cabeçalho com o número, etapas no topo,
+   linhas de ficha, via amarela no orçamento e o carimbo de concluído.
+   ========================================== */
+.login-container.ordem-servico {
+    max-width: 720px;
+}
+
+.ficha-cabecalho {
+    margin-bottom: 20px;
+}
+
+.ficha-titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+}
+
+.ficha-cabecalho h1 {
+    font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.ficha-numero {
+    font-weight: 700;
+    color: var(--cor-texto-suave);
+    font-variant-numeric: tabular-nums;
+}
+
+.ficha-cabecalho > p {
+    max-width: 60ch;
+    margin-top: 6px;
+    color: var(--cor-texto-suave);
+}
+
+/* ---------- Etapas (é uma sequência de verdade, por isso numerada) ---------- */
+.linha-servico {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: etapa;
+}
+
+.linha-servico li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-right: 6px;
+    counter-increment: etapa;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--cor-texto-suave);
+}
+
+/* Trilho até a próxima etapa */
+.linha-servico li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 30px;
+    right: 2px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--cor-risco);
+}
+
+.linha-servico li[data-estado="feita"]:not(:last-child)::after {
+    background: var(--cor-primaria);
+}
+
+.etapa-marca {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--cor-risco);
+    border-radius: 50%;
+    background: var(--cor-branco);
+    font-family: var(--fonte-titulo);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--cor-texto-suave);
+}
+
+.etapa-marca::before {
+    content: counter(etapa);
+}
+
+.linha-servico li[data-estado="feita"] {
+    color: var(--cor-texto);
+}
+
+.linha-servico li[data-estado="feita"] .etapa-marca {
+    border-color: var(--cor-primaria);
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+}
+
+.linha-servico li[data-estado="feita"] .etapa-marca::before {
+    content: "✓";
+}
+
+.linha-servico li[data-estado="atual"] {
+    color: var(--cor-primaria-escura);
+    font-weight: 700;
+}
+
+.linha-servico li[data-estado="atual"] .etapa-marca {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+    box-shadow: 0 0 0 4px var(--cor-primaria-clara);
+}
+
+.linha-servico li[data-estado="pulada"] .etapa-marca::before {
+    content: "–";
+}
+
+.linha-servico li[data-estado="pulada"] .etapa-nome {
+    text-decoration: line-through;
+}
+
+/* ---------- Ficha: linhas como num formulário de papel ---------- */
+.ordem-servico .detalhe-contratacao {
+    gap: 0;
+    padding: 2px 16px;
+}
+
+.ordem-servico .detalhe-contratacao > div {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cor-risco);
+}
+
+.ordem-servico .detalhe-contratacao > div:last-child {
+    border-bottom: 0;
+}
+
+@media (min-width: 520px) {
+    .ordem-servico .detalhe-contratacao > div {
+        display: grid;
+        grid-template-columns: 11rem minmax(0, 1fr);
+        align-items: baseline;
+        gap: 12px;
+    }
+
+    .ordem-servico .detalhe-contratacao dd {
+        margin: 0;
+    }
+}
+
+/* ---------- Carimbo "Concluído" (decorativo; o status está no texto) ----------
+   Fica na linha "Status", à direita do selo: no fluxo, nunca por cima de texto. */
+.dd-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+}
+
+.carimbo {
+    margin: 4px 6px 4px auto;
+    display: inline-grid;
+    justify-items: center;
+    padding: 4px 14px 6px;
+    border: 4px double var(--cor-ok-texto);
+    border-radius: 6px;
+    background: transparent;      /* tinta: o texto de baixo continua legível */
+    mix-blend-mode: multiply;
+    color: var(--cor-ok-texto);
+    font-family: var(--fonte-titulo);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    transform: rotate(-8deg);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.carimbo-data {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Só quando a tela viu a conclusão acontecer (js/telas/servico-andamento.js). */
+.carimbo.carimbando {
+    animation: carimbar 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+
+@keyframes carimbar {
+    0%   { opacity: 0;   transform: rotate(-8deg) scale(1.9); }
+    60%  { opacity: 0.9; transform: rotate(-8deg) scale(0.94); }
+    100% { opacity: 0.9; transform: rotate(-8deg) scale(1); }
+}
+
+/* ---------- Via amarela: só o orçamento (é a via que fica com o cliente) ---------- */
+.bloco-orcamento.via-amarela {
+    border-color: var(--cor-via-amarela-borda);
+    border-top: 2px dashed var(--cor-via-amarela-borda);
+    background: var(--cor-via-amarela);
+}
+
+@media (max-width: 400px) {
+    .linha-servico li {
+        font-size: 0.8rem;
+    }
+
+    .carimbo {
+        font-size: 1.05rem;
+        padding: 3px 10px 5px;
+    }
+}

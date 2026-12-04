@@ -1,0 +1,1297 @@
+/*
+  ESTILO DOS PAINÉIS (dashboard.css)
+  OBJETIVO: Estilizar as telas internas de navegação.
+  CONTEÚDO:
+  - Grid das categorias em home-cliente.html.
+  - Cards de pedidos do feed-profissional.html.
+  - Badges de status (Aberto, Em Andamento, Concluído).
+*/
+
+/* ==========================================
+   LAYOUT GERAL (barra lateral + conteúdo)
+   ========================================== */
+body.painel {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+}
+
+body.painel *,
+body.painel *::before,
+body.painel *::after {
+    box-sizing: border-box;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1rem;
+    background: var(--cor-branco);
+    border-right: 1px solid var(--cor-borda);
+}
+
+.sidebar-logo,
+.marca-linha {
+    padding: 0 0.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.marca-linha .sidebar-logo {
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--cor-texto-suave);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background: var(--cor-fundo);
+    color: var(--cor-primaria);
+}
+
+.menu-item.ativo {
+    background: var(--cor-primaria-clara);
+    color: var(--cor-primaria);
+}
+
+.menu-sair {
+    margin-top: auto;
+    border-top: 1px solid var(--cor-borda);
+    border-radius: 0;
+    padding-top: 1.1rem;
+}
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    padding: 2.25rem clamp(1rem, 5vw, 5.5rem);
+}
+
+.conteudo-cabecalho {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.conteudo-cabecalho h1 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.6rem;
+    color: var(--cor-texto);
+}
+
+.subtitulo {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+}
+
+.btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--cor-borda-campo);
+    border-radius: 8px;
+    background: var(--cor-branco);
+    font: inherit;
+    font-weight: 700;
+    color: var(--cor-primaria-escura);
+    cursor: pointer;
+    box-shadow: var(--sombra-botao);
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.btn-secundario:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: var(--sombra-botao-apertado);
+}
+
+.btn-secundario:hover {
+    border-color: var(--cor-primaria);
+}
+
+/* ==========================================
+   CARDS DE PEDIDOS (feed-profissional.html)
+   ========================================== */
+.grade-pedidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.card-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    background: var(--cor-branco);
+    box-shadow: var(--sombra-card);
+}
+/* Sem efeito de hover: o card de pedido não é um link (só os botões dentro dele são).
+   Antes ele "subia" e parecia clicável (DEBT-014). */
+
+.card-topo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.avatar-categoria {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--cor-categoria, var(--cor-primaria));
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    color: var(--cor-categoria-tinta, var(--cor-sobre-primaria));
+}
+
+.card-titulo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.badge-categoria {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--cor-primaria-clara);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--cor-primaria-escura);
+}
+
+.card-tempo {
+    font-size: 0.8rem;
+    color: var(--cor-texto-suave);
+}
+
+.card-cliente {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.card-descricao {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: var(--cor-texto);
+    overflow-wrap: anywhere;
+}
+
+.card-endereco {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--cor-texto-suave);
+    overflow-wrap: anywhere;
+}
+
+.card-endereco svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+}
+
+.btn-aceitar {
+    margin-top: auto;
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--cor-primaria);
+    font: inherit;
+    font-weight: 700;
+    color: var(--cor-sobre-primaria);
+    cursor: pointer;
+    box-shadow: var(--sombra-botao);
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.btn-aceitar:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: var(--sombra-botao-apertado);
+}
+
+.btn-aceitar:hover {
+    background: var(--cor-primaria-escura);
+}
+
+.btn-aceitar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ==========================================
+   BADGES DE STATUS
+   ========================================== */
+.badge-status {
+    margin-left: auto;
+    align-self: flex-start;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-aberto {
+    background: var(--cor-alerta-fundo);
+    color: var(--cor-alerta-texto);
+}
+
+.status-em_andamento {
+    background: var(--cor-info-fundo);
+    color: var(--cor-info-texto);
+}
+
+.status-concluido {
+    background: var(--cor-ok-fundo);
+    color: var(--cor-ok-texto);
+}
+
+/* ==========================================
+   ESTADO VAZIO
+   ========================================== */
+.feed-vazio {
+    max-width: 420px;
+    margin: 3rem auto;
+    text-align: center;
+}
+
+.feed-vazio-icone {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: var(--cor-primaria-clara);
+    color: var(--cor-primaria);
+}
+
+.feed-vazio h2 {
+    margin: 0 0 0.4rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1.15rem;
+    color: var(--cor-texto);
+}
+
+.feed-vazio p {
+    margin: 0;
+    color: var(--cor-texto-suave);
+}
+
+/* ==========================================
+   CELULAR: barra lateral vira barra no topo
+   ========================================== */
+@media (max-width: 760px) {
+    body.painel {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        border-right: none;
+        border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .sidebar-logo,
+    .marca-linha {
+        margin: 0 auto 0 0;
+        padding: 0;
+    }
+
+    .sidebar-menu {
+        order: 3;
+        flex-direction: row;
+        width: 100%;
+        /* Os itens quebram linha em vez de rolar para o lado: antes o menu do profissional
+           ficava cortado ("Editar meu p…") sem sinal de que havia mais itens (DEBT-009). */
+        flex-wrap: wrap;
+    }
+
+    .menu-item {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    .menu-sair {
+        margin: 0;
+        width: auto;
+        border-top: none;
+        border-radius: 8px;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .conteudo {
+        padding: 1.5rem 1rem;
+    }
+
+    .grade-pedidos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   AVISO DE PEDIDO ATIVO (home-cliente.html)
+   ========================================== */
+.aviso-pedido {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--cor-borda);
+    border-left: 4px solid var(--cor-primaria);
+    border-radius: 12px;
+    background: var(--cor-branco);
+    box-shadow: var(--sombra-card);
+}
+
+.aviso-pedido-icone {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--cor-alerta-fundo);
+    color: var(--cor-alerta-texto);
+}
+
+.aviso-pedido-texto {
+    flex: 1;
+    min-width: 200px;
+}
+
+.aviso-pedido-titulo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.aviso-pedido-titulo .badge-status {
+    margin-left: 0;
+    align-self: center;
+}
+
+.aviso-pedido .btn-secundario {
+    text-decoration: none;
+}
+
+/* ==========================================
+   BUSCA DE CATEGORIAS (home-cliente.html)
+   ========================================== */
+.barra-busca {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+    padding: 0 1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background: var(--cor-branco);
+    color: var(--cor-texto-suave);
+}
+
+.barra-busca:focus-within {
+    border-color: var(--cor-primaria);
+}
+
+.barra-busca input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem 0;
+    border: none;
+    outline: none;
+    background: none;
+    font: inherit;
+    color: var(--cor-texto);
+}
+
+/* ==========================================
+   CARDS DE CATEGORIAS (home-cliente.html)
+   Mesmo visual dos cards do feed profissional
+   ========================================== */
+.grade-categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.card-categoria {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    background: var(--cor-branco);
+    box-shadow: var(--sombra-card);
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.card-categoria:hover {
+    box-shadow: var(--sombra-elevada);
+    transform: translateY(-2px);
+}
+
+.card-categoria-nome {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.1rem;
+    color: var(--cor-texto);
+}
+
+.card-categoria-descricao {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: var(--cor-texto-suave);
+}
+
+.btn-solicitar {
+    margin-top: auto;
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: var(--cor-primaria);
+    font-weight: 700;
+    text-align: center;
+    color: var(--cor-sobre-primaria);
+}
+
+.card-categoria:hover .btn-solicitar {
+    background: var(--cor-primaria-escura);
+}
+
+@media (max-width: 760px) {
+    .grade-categorias {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   HOME PÚBLICA: ESTADOS, ACESSIBILIDADE E TOQUE (US-001)
+   ========================================================= */
+
+/* .visualmente-oculto foi para o global.css (US-032): as telas sem dashboard.css também usam. */
+
+/* Botão "Tentar novamente" dentro do aviso de erro */
+.feed-vazio .btn-secundario {
+    margin-top: 1rem;
+}
+
+/* Área de toque mínima de 44px (NFR04): itens de menu, botões e o campo de busca */
+.menu-item,
+.btn-secundario,
+.barra-busca input {
+    min-height: 44px;
+}
+
+.btn-secundario {
+    justify-content: center;
+}
+
+/* Foco visível para quem navega pelo teclado (NFR05) */
+body.painel a:focus-visible,
+body.painel button:focus-visible {
+    outline: 3px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+.barra-busca:focus-within {
+    box-shadow: 0 0 0 3px var(--cor-primaria-clara);
+}
+
+/* =========================================================
+   DIRETÓRIO: LISTA E PERFIL DE PROFISSIONAIS (US-002 / US-003)
+   profissionais.html e profissional.html
+   ========================================================= */
+
+/* Link "Voltar" no topo do conteúdo */
+.link-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    margin: -0.5rem 0 0.75rem -0.35rem;
+    padding: 0 0.35rem;
+    border-radius: 8px;
+    color: var(--cor-primaria);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-voltar:hover {
+    text-decoration: underline;
+}
+
+/* Filtros de cidade e bairro */
+.filtros-profissionais {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 0.75rem 1rem;
+    max-width: 680px;
+    margin-bottom: 1.25rem;
+}
+
+.filtro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.filtro-campo input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background: var(--cor-branco);
+    color: var(--cor-texto);
+}
+
+.filtro-campo input:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px var(--cor-primaria-clara);
+}
+
+/* Cards de profissionais: mesmo visual dos cards de categoria */
+.grade-profissionais {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1rem;
+}
+
+.card-profissional {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+    padding: 1.1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    background: var(--cor-branco);
+    box-shadow: var(--sombra-card);
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.card-profissional:hover {
+    box-shadow: var(--sombra-elevada);
+    transform: translateY(-2px);
+}
+
+.card-profissional:hover .btn-solicitar {
+    background: var(--cor-primaria-escura);
+}
+
+.card-profissional-nome {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.1rem;
+    color: var(--cor-texto);
+    overflow-wrap: anywhere;
+}
+
+.card-profissional-nota,
+.perfil-nota {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.card-profissional-nota.sem-avaliacoes {
+    font-weight: 400;
+    color: var(--cor-texto-suave);
+}
+
+.nota-estrela {
+    color: var(--cor-estrela);
+}
+
+.btn-solicitar {
+    min-height: 44px;
+}
+
+/* =========================================================
+   PERFIL DO PROFISSIONAL EM LAYOUT BENTO (US-034) — profissional.html
+   Cabeçalho com faixa verde e avatar sobreposto; grade com o contato fixo à direita
+   (computador) ou numa barra fixa embaixo (celular). Cores da US-033.
+   ========================================================= */
+.perfil-profissional,
+.perfil-esqueleto {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 1080px;
+}
+
+/* "Voltar" como pílula discreta */
+.link-voltar-pilula {
+    margin: 0 0 1.25rem;
+    padding: 0 1rem 0 0.7rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    background: var(--cor-branco);
+    color: var(--cor-texto);
+    font-size: 0.92rem;
+    box-shadow: var(--sombra-suave);
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.link-voltar-pilula svg {
+    color: var(--cor-primaria);
+}
+
+.link-voltar-pilula:hover {
+    text-decoration: none;
+    border-color: var(--cor-borda-campo);
+    background: var(--cor-superficie-2);
+}
+
+/* ---------- Cabeçalho ---------- */
+.perfil-hero {
+    overflow: hidden;
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    background: var(--cor-branco);
+    box-shadow: var(--sombra-card);
+}
+
+.perfil-hero-faixa {
+    height: 104px;
+    background: linear-gradient(120deg, var(--cor-primaria-escura) 0%, var(--cor-primaria) 100%);
+}
+
+.perfil-hero-corpo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem 1.25rem;
+    padding: 0 1.5rem 1.5rem;
+}
+
+/* Iniciais na cor da categoria principal; a borda branca separa o avatar da faixa. */
+.perfil-avatar {
+    flex-shrink: 0;
+    width: 112px;
+    height: 112px;
+    margin-top: -56px;
+    border: 5px solid var(--cor-branco);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    box-shadow: var(--sombra-avatar);
+}
+
+.perfil-identificacao {
+    display: flex;
+    flex: 1 1 260px;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+    padding-top: 1rem;
+}
+
+.perfil-identificacao h1 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--cor-texto);
+    overflow-wrap: anywhere;
+}
+
+.selo-verificado {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.15rem;
+    padding: 0.2rem 0.65rem 0.2rem 0.5rem;
+    border: 1px solid var(--cor-primaria-borda);
+    border-radius: 999px;
+    background: var(--cor-primaria-clara);
+    color: var(--cor-primaria-escura);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.perfil-local {
+    margin: 0;
+}
+
+.perfil-nota-linha {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+.perfil-nota-icone {
+    flex-shrink: 0;
+    color: var(--cor-estrela);
+}
+
+/* ---------- Grade e cards ---------- */
+.perfil-grade,
+.perfil-principal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-content: start;
+    min-width: 0;
+}
+
+.perfil-bento .perfil-secao {
+    min-width: 0;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    background: var(--cor-branco);
+    box-shadow: var(--sombra-card);
+}
+
+.perfil-secao h2 {
+    margin: 0 0 0.85rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.perfil-bento .aviso-perfil-proprio {
+    margin: 0;
+}
+
+/* Blocos de carregamento no formato do perfil */
+.esqueleto-hero          { height: 220px; border-radius: 16px; }
+.perfil-esqueleto-contato { height: 200px; border-radius: 16px; }
+.esqueleto-avaliacao     { height: 76px; border-radius: 12px; }
+
+/* Caixas suaves para "sem avaliações", "sem telefone" e erro das avaliações */
+.estado-suave {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    background: var(--cor-fundo);
+    color: var(--cor-texto-suave);
+}
+
+.estado-suave svg {
+    flex-shrink: 0;
+}
+
+.estado-suave p {
+    flex: 1 1 200px;
+    margin: 0;
+}
+
+.estado-suave-erro {
+    border-color: var(--cor-erro-borda);
+    background: var(--cor-erro-fundo);
+    color: var(--cor-erro-texto);
+}
+
+/* Duas colunas só quando cabe: conteúdo + contato (340px); a barra de topo (US-036) não ocupa largura. */
+@media (min-width: 1100px) {
+    .perfil-grade {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        grid-template-areas: "principal contato";
+        align-items: start;
+    }
+
+    .perfil-principal,
+    .perfil-esqueleto-principal {
+        grid-area: principal;
+    }
+
+    .perfil-contato,
+    .perfil-esqueleto-contato {
+        grid-area: contato;
+    }
+
+    .perfil-contato {
+        position: sticky;
+        top: 1.5rem;
+    }
+
+    .perfil-hero-faixa {
+        height: 128px;
+    }
+}
+
+.perfil-descricao {
+    margin: 0;
+    line-height: 1.55;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Avaliações no perfil (US-026) */
+.lista-avaliacoes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.item-avaliacao {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    background: var(--cor-fundo);
+}
+
+.item-avaliacao-topo {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+}
+
+.item-avaliacao-estrelas {
+    color: var(--cor-estrela); /* 5,6:1 no branco; o laranja da marca fica abaixo de 3:1 */
+    letter-spacing: 1px;
+}
+
+.item-avaliacao-autor {
+    font-weight: 700;
+    color: var(--cor-texto);
+    overflow-wrap: anywhere;
+}
+
+.item-avaliacao-data {
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+}
+
+.item-avaliacao-comentario {
+    margin: 0.4rem 0 0;
+    line-height: 1.5;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+#avaliacoes-limite {
+    margin: 0.75rem 0 0;
+}
+
+.lista-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chip-categoria {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+    border-radius: 999px;
+    background: var(--cor-primaria-clara);
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--cor-primaria-escura);
+}
+
+/* Serviços do perfil: chip com um visto verde no fim (US-034) */
+.perfil-bento .chip-categoria {
+    padding: 0.3rem 0.7rem 0.3rem 0.3rem;
+    border: 1px solid var(--cor-primaria-borda);
+}
+
+.perfil-bento .chip-categoria::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: var(--cor-primaria);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.chip-categoria-sigla {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--cor-categoria, var(--cor-primaria));
+    font-family: var(--fonte-titulo);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cor-categoria-tinta, var(--cor-sobre-primaria));
+}
+
+/* Botões de contato: grandes, táteis, com sombra na cor do botão (US-034) */
+.acoes-contato {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 0.75rem;
+}
+
+.btn-contato {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 56px;
+    padding: 0.8rem 1.25rem;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--cor-sobre-primaria);
+    text-decoration: none;
+    box-shadow: var(--sombra-botao);
+    transition: background 0.15s, box-shadow 0.2s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sobe no hover (só com mouse) e afunda ao pressionar */
+@media (hover: hover) {
+    .btn-contato:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.btn-contato:active {
+    transform: translateY(1px);
+    box-shadow: var(--sombra-botao-apertado);
+}
+
+/* "Ligar" é a ação de emergência: limão com texto azul e contorno oliva (US-035). */
+.btn-contato-ligar {
+    border: 1px solid var(--cor-destaque-borda);
+    background: var(--cor-destaque);
+    color: var(--cor-destaque-texto);
+    box-shadow: var(--sombra-botao-verde);
+}
+
+.btn-contato-ligar:hover {
+    background: var(--cor-destaque-hover);
+}
+
+/* Verde escuro (e não o #25D366 da marca) para o texto branco ter contraste AA (6,9:1) */
+.btn-contato-whatsapp {
+    background: var(--cor-whatsapp);
+    color: var(--cor-sobre-whatsapp);
+    box-shadow: var(--sombra-botao-whatsapp);
+}
+
+.btn-contato-whatsapp:hover {
+    background: var(--cor-whatsapp-escura);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-contato:hover,
+    .btn-contato:active {
+        transform: none;
+    }
+}
+
+/* Celular: Ligar/WhatsApp numa barra fixa embaixo (a barra de topo fixa é do topo.css). */
+@media (max-width: 760px) {
+    .perfil-pagina .perfil-contato .acoes-contato {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 19;
+        display: flex;
+        gap: 0.6rem;
+        padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--cor-borda);
+        background: var(--cor-barra-translucida);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--sombra-barra-baixo);
+    }
+
+    .perfil-pagina .perfil-contato .btn-contato {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 52px;
+        padding: 0.7rem 0.75rem;
+    }
+
+    /* Logado (cliente/profissional), a barra de abas fica embaixo: o contato sobe para cima dela. */
+    body.perfil-pagina.com-abas .perfil-contato .acoes-contato {
+        bottom: calc(68px + env(safe-area-inset-bottom));
+    }
+
+    /* Sem telefone válido, não há barra (a caixa "sem telefone" fica no card). */
+    .perfil-pagina .acoes-contato:not(:has(.btn-contato:not([hidden]))) {
+        display: none;
+    }
+
+    /* Espaço para a barra não cobrir o fim da página */
+    body.perfil-pagina:has(.btn-contato:not([hidden])) .conteudo {
+        padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+
+    /* No celular o card de contato fica leve: o título só para o leitor de tela. */
+    .perfil-bento .perfil-contato {
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .perfil-bento .perfil-contato h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .perfil-bento .perfil-hero-corpo {
+        padding: 0 1.1rem 1.25rem;
+    }
+
+    .perfil-bento .perfil-avatar {
+        width: 96px;
+        height: 96px;
+        margin-top: -48px;
+        font-size: 1.7rem;
+    }
+
+    .perfil-bento .perfil-secao {
+        padding: 1.1rem 1.15rem;
+    }
+
+    /* Ligar/WhatsApp saíram do fluxo (barra fixa): o "Contratar" encosta no cabeçalho. */
+    .perfil-bento .perfil-contato .acoes-contratacao {
+        margin-top: 0;
+    }
+}
+
+.acoes-contratacao:empty {
+    display: none;
+}
+
+.acoes-contratacao {
+    margin-top: 0.75rem;
+}
+
+/* Título "Profissional não encontrado" no estado vazio */
+.feed-vazio .titulo-estado {
+    margin: 0 0 0.4rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1.15rem;
+    color: var(--cor-texto);
+}
+
+.feed-vazio a.btn-secundario {
+    margin-top: 1rem;
+    text-decoration: none;
+}
+
+/* Logo da barra lateral também é link: área de toque mínima de 44px (NFR04) */
+.sidebar-logo {
+    min-height: 44px;
+}
+
+/* A regra global (global.css) zera as transições; aqui também tira o deslocamento no hover. */
+@media (prefers-reduced-motion: reduce) {
+    .card-categoria:hover,
+    .card-profissional:hover {
+        transform: none;
+    }
+}
+
+/* Aviso no próprio perfil público do profissional logado (DEBT-009) */
+.aviso-perfil-proprio {
+    margin: 0 0 1rem;
+    padding: 12px 14px;
+    border-radius: var(--raio);
+    border: 1px solid var(--cor-primaria-borda);
+    background: var(--cor-primaria-clara);
+    color: var(--cor-primaria-escura);
+    font-weight: 600;
+}
+
+.aviso-perfil-proprio a {
+    color: inherit;
+    text-decoration: underline;
+    margin-left: 0.25rem;
+}
+
+/* =========================================================
+   VISUAL "ORDEM DE SERVIÇO" (US-032)
+   ========================================================= */
+
+/* Título da página: a fonte de títulos é a voz do app, então ele é grande e apertado. */
+.conteudo-cabecalho h1 {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.conteudo-cabecalho .subtitulo {
+    font-size: 1rem;
+}
+
+/* ---------- Quadro de serviços (home-cliente.html) ----------
+   Uma lista de linhas, não uma grade de cards: o cliente lê de cima a baixo procurando o nome. */
+.barra-busca,
+.quadro-servicos,
+.quadro-esqueleto {
+    max-width: 880px;
+}
+
+.quadro-servicos {
+    display: block;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+    background: var(--cor-branco);
+    overflow: hidden;
+}
+
+.quadro-servicos:empty {
+    display: none;
+}
+
+.quadro-servicos .card-categoria {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border: 0;
+    border-bottom: 1px solid var(--cor-borda);
+    border-radius: 0;
+    box-shadow: none;
+    transition: background 0.15s;
+}
+
+.quadro-servicos .card-categoria:last-child {
+    border-bottom: 0;
+}
+
+.quadro-servicos .card-categoria:hover {
+    background: var(--cor-primaria-clara);
+    box-shadow: none;
+    transform: none;
+}
+
+/* O contorno de foco fica por dentro: o quadro corta o que passa da borda. */
+body.painel .quadro-servicos .card-categoria:focus-visible {
+    outline-offset: -3px;
+}
+
+/* A sigla é a etiqueta do serviço: quadrada, grande, na cor da categoria. */
+.quadro-servicos .avatar-categoria {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.linha-servico-textos {
+    min-width: 0;
+}
+
+.quadro-servicos .card-categoria-nome {
+    font-size: 1.15rem;
+    line-height: 1.2;
+}
+
+.quadro-servicos .card-categoria-descricao {
+    margin-top: 0.15rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.linha-servico-seta {
+    color: var(--cor-texto-suave);
+    transition: transform 0.15s, color 0.15s;
+}
+
+.quadro-servicos .card-categoria:hover .linha-servico-seta {
+    color: var(--cor-primaria);
+    transform: translateX(3px);
+}

@@ -1,0 +1,147 @@
+<!--
+  TELA: Contratações (contratacoes.html) — US-008 (profissional) e US-009 (cliente)
+  OBJETIVO: Profissional aprovado vê as contratações recebidas e aceita ou recusa as 'solicitada';
+  é a página inicial dele (DESTINO_PROFISSIONAL_APROVADO em js/servicos/sessao.js).
+  Cliente vê as próprias contratações ("Minhas contratações") e abre o acompanhamento de cada uma
+  (espera-cliente.html ou servico-andamento.html, decisão D8).
+  REGRAS: exige sessão. O banco só devolve as contratações de que a pessoa é parte (RLS)
+  e só aceita as transições válidas (trigger validar_contratacao, BR06).
+  ELEMENTOS (ids usados pelo js/telas/contratacoes.js):
+  - #contratacoes-carregando / #contratacoes-erro (+ #btn-tentar-novamente) / #contratacoes-vazio.
+  - #contratacoes-aviso: avisos de ação (ex.: "Esta solicitação foi cancelada").
+  - #titulo-pagina / #subtitulo-pagina: textos trocados pelo JS conforme o papel.
+  - Grupos #grupo-solicitadas, #grupo-aceitas, #grupo-encerradas, cada um com .titulo-grupo, contador e .grade-pedidos.
+  - Menu da barra de topo (US-036) montado por js/telas/navegacao.js (DEBT-009) a partir de uma lista única: visitante vê
+    "Entrar" (logo vai ao login); cliente vê "Minhas contratações" e "Meu perfil"; profissional vê "Meu painel", "Editar meu perfil"
+    e o perfil público; admin vê "Meu painel". [data-menu-conta] vira "Entrar" ou #btn-sair.
+  - <template id="modelo-card-contratacao">: card de cada contratação (preenchido só com textContent).
+    .card-orcamento (US-024): situação do orçamento nas aceitas ("Valor para aprovar: R$ X" etc.).
+  - "Sair" (data-sair-para) volta para a home pública.
+  - Scripts: Supabase CDN -> js/servicos/supabase-config.js -> js/servicos/sessao.js -> js/servicos/contratacao-comum.js -> js/telas/navegacao.js -> js/telas/contratacoes.js.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- US-036: aplica o tema claro/escuro antes da pintura; precisa ser o primeiro script -->
+    <script src="js/servicos/tema.js"></script>
+    <title>HelpMe - Contratações</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/icone-180.png">
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/topo.css">
+    <link rel="stylesheet" href="assets/css/contratacao.css">
+</head>
+<body class="painel pagina-topo">
+
+    <!-- Barra de topo (US-036). O que está aqui é o que fica sem JS: marca, Início e Entrar.
+         js/telas/navegacao.js monta os links do papel em [data-menu-papel] (ITENS_MENU) e troca
+         [data-menu-conta] por "Entrar" + "Cadastrar-se" (visitante) ou pelo botão "Sair" (#btn-sair).
+         No celular, o painel #menu-principal abre pelo botão ☰; cliente e profissional logados
+         têm a barra de abas embaixo (US-032). -->
+    <header class="topo">
+        <div class="topo-conteudo">
+            <a class="marca" href="index.html" aria-label="HelpMe, página inicial"><span class="marca-nome">helpme</span><span class="marca-ponto" aria-hidden="true">.</span></a>
+
+            <div class="topo-painel" id="menu-principal">
+                <nav class="topo-links" data-menu-papel data-sair-para="home-cliente.html" aria-label="Principal">
+                    <a href="index.html" class="menu-item">Início</a>
+                </nav>
+                <a href="entrar.html" class="menu-item menu-sair" data-menu-conta>Entrar</a>
+            </div>
+
+            <button type="button" class="botao-tema" data-tema-botao aria-label="Mudar o tema" hidden></button>
+            <button type="button" class="botao-menu" data-menu-abrir aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" hidden>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="conteudo">
+        <header class="conteudo-cabecalho">
+            <div>
+                <h1 id="titulo-pagina">Contratações</h1>
+                <p id="subtitulo-pagina" class="subtitulo">A lista se atualiza sozinha.</p>
+            </div>
+        </header>
+
+        <p id="contratacoes-aviso" class="aviso-lista" role="status" tabindex="-1" hidden></p>
+
+        <div id="contratacoes-carregando" class="esqueleto esqueleto-grade" role="status">
+            <span class="visualmente-oculto">Carregando contratações...</span>
+            <span class="esqueleto-bloco esqueleto-card" aria-hidden="true"></span>
+            <span class="esqueleto-bloco esqueleto-card" aria-hidden="true"></span>
+            <span class="esqueleto-bloco esqueleto-card" aria-hidden="true"></span>
+        </div>
+
+        <div id="contratacoes-erro" class="feed-vazio" role="alert" hidden>
+            <h2>Não foi possível carregar as contratações</h2>
+            <p>Verifique sua conexão com a internet e tente novamente.</p>
+            <button type="button" id="btn-tentar-novamente" class="btn-secundario">Tentar novamente</button>
+        </div>
+
+        <div id="contratacoes-vazio" class="feed-vazio" hidden>
+            <h2>Nenhuma contratação ainda</h2>
+            <p id="texto-vazio">Quando houver uma contratação, ela aparece aqui.</p>
+        </div>
+
+        <section id="grupo-solicitadas" class="grupo-contratacoes" aria-labelledby="titulo-solicitadas" hidden>
+            <h2 id="titulo-solicitadas"><span class="titulo-grupo">Aguardando sua resposta</span> <span class="contador-grupo"></span></h2>
+            <div class="grade-pedidos"></div>
+        </section>
+
+        <section id="grupo-aceitas" class="grupo-contratacoes" aria-labelledby="titulo-aceitas" hidden>
+            <h2 id="titulo-aceitas"><span class="titulo-grupo">Aceitas</span> <span class="contador-grupo"></span></h2>
+            <div class="grade-pedidos"></div>
+        </section>
+
+        <section id="grupo-encerradas" class="grupo-contratacoes" aria-labelledby="titulo-encerradas" hidden>
+            <h2 id="titulo-encerradas"><span class="titulo-grupo">Encerradas</span> <span class="contador-grupo"></span></h2>
+            <div class="grade-pedidos"></div>
+        </section>
+    </main>
+
+    <!-- Modelo de card (clonado pelo JS para cada contratação) -->
+    <template id="modelo-card-contratacao">
+        <article class="card-pedido">
+            <div class="card-topo">
+                <div class="card-titulo">
+                    <span class="card-numero"></span>
+                    <span class="card-tempo"></span>
+                </div>
+                <span class="badge-status"></span>
+            </div>
+
+            <p class="card-cliente card-data"></p>
+
+            <!-- Situação do orçamento (US-024): só nas aceitas, preenchida pelo JS -->
+            <p class="card-orcamento" hidden></p>
+
+            <p class="card-descricao"></p>
+
+            <p class="card-endereco">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <span class="texto-endereco"></span>
+            </p>
+
+            <div class="acoes-card"></div>
+        </article>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+    <script src="js/servicos/supabase-config.js"></script>
+    <script src="js/servicos/sessao.js"></script>
+    <script src="js/servicos/contratacao-comum.js"></script>
+    <script src="js/telas/navegacao.js"></script>
+    <script src="js/telas/contratacoes.js"></script>
+
+</body>
+</html>

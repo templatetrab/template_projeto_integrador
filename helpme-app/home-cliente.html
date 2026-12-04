@@ -1,0 +1,139 @@
+<!--
+  TELA: Home pública (home-cliente.html) — página inicial do app, NÃO exige login.
+  OBJETIVO: Diretório de categorias de serviço lidas da tabela 'categorias'.
+  ELEMENTOS (ids usados pelo js/telas/cliente.js):
+  - #saudacao no cabeçalho (js/telas/cliente.js).
+  - Menu da barra de topo (US-036) montado por js/telas/navegacao.js (DEBT-009) a partir de uma lista única: visitante vê
+    "Entrar"; cliente vê "Minhas contratações" e "Meu perfil"; profissional vê "Meu painel", "Editar meu perfil"
+    e o perfil público; admin vê "Meu painel". [data-menu-conta] vira "Entrar" ou #btn-sair.
+  - #busca-categoria filtra os cards; #lista-categorias recebe os cards do <template id="modelo-card-categoria">.
+  - Cada card leva para 'profissionais.html?categoria=<slug>'.
+  - Estados: #categorias-carregando, #categorias-erro (+ #btn-tentar-novamente) e #categorias-vazio.
+  - Scripts no final: Supabase CDN -> js/servicos/supabase-config.js -> js/servicos/categorias.js -> js/servicos/sessao.js -> js/telas/navegacao.js -> js/telas/cliente.js.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- US-036: aplica o tema claro/escuro antes da pintura; precisa ser o primeiro script -->
+    <script src="js/servicos/tema.js"></script>
+    <title>HelpMe - Início</title>
+
+    <!-- Fontes (mesmas dos protótipos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/icone-180.png">
+
+    <!-- Conectando as folhas de estilo (CSS) -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/topo.css">
+</head>
+<body class="painel pagina-topo">
+
+    <!-- Barra de topo (US-036). O que está aqui é o que fica sem JS: marca, Início e Entrar.
+         js/telas/navegacao.js monta os links do papel em [data-menu-papel] (ITENS_MENU) e troca
+         [data-menu-conta] por "Entrar" + "Cadastrar-se" (visitante) ou pelo botão "Sair" (#btn-sair).
+         No celular, o painel #menu-principal abre pelo botão ☰; cliente e profissional logados
+         têm a barra de abas embaixo (US-032). -->
+    <header class="topo">
+        <div class="topo-conteudo">
+            <a class="marca" href="index.html" aria-label="HelpMe, página inicial"><span class="marca-nome">helpme</span><span class="marca-ponto" aria-hidden="true">.</span></a>
+
+            <div class="topo-painel" id="menu-principal">
+                <nav class="topo-links" data-menu-papel aria-label="Principal">
+                    <a href="index.html" class="menu-item">Início</a>
+                </nav>
+                <a href="entrar.html" class="menu-item menu-sair" data-menu-conta>Entrar</a>
+            </div>
+
+            <button type="button" class="botao-tema" data-tema-botao aria-label="Mudar o tema" hidden></button>
+            <button type="button" class="botao-menu" data-menu-abrir aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu" hidden>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="conteudo">
+        <header class="conteudo-cabecalho">
+            <div>
+                <h1 id="saudacao">Encontre um profissional</h1>
+                <p class="subtitulo">Qual serviço você precisa hoje?</p>
+            </div>
+        </header>
+
+        <!-- Busca de categorias -->
+        <div class="barra-busca">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <label for="busca-categoria" class="visualmente-oculto">Buscar serviço</label>
+            <input type="search" id="busca-categoria" placeholder="Buscar serviço (ex: encanador, pintor...)">
+        </div>
+
+        <!-- Enquanto a consulta ao banco não termina -->
+        <div id="categorias-carregando" class="esqueleto quadro-esqueleto" role="status">
+            <span class="visualmente-oculto">Carregando serviços...</span>
+            <span class="esqueleto-bloco esqueleto-linha" aria-hidden="true"></span>
+            <span class="esqueleto-bloco esqueleto-linha" aria-hidden="true"></span>
+            <span class="esqueleto-bloco esqueleto-linha" aria-hidden="true"></span>
+            <span class="esqueleto-bloco esqueleto-linha" aria-hidden="true"></span>
+        </div>
+
+        <!-- Os cards de categorias são inseridos aqui pelo js/telas/cliente.js -->
+        <section id="lista-categorias" class="grade-categorias quadro-servicos" aria-label="Categorias de serviço"></section>
+
+        <!-- Erro ao consultar o Supabase: mensagem amigável em vez de lista vazia -->
+        <div id="categorias-erro" class="feed-vazio" role="alert" hidden>
+            <div class="feed-vazio-icone">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+            </div>
+            <h2>Não foi possível carregar os serviços</h2>
+            <p>Verifique sua conexão com a internet e tente novamente.</p>
+            <button type="button" id="btn-tentar-novamente" class="btn-secundario">Tentar novamente</button>
+        </div>
+
+        <!-- Estado vazio (aparece quando a busca não encontra nada) -->
+        <div id="categorias-vazio" class="feed-vazio" hidden>
+            <div class="feed-vazio-icone">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            </div>
+            <h2>Nenhum serviço encontrado</h2>
+            <p>Tente buscar por outro nome, como "eletricista" ou "chaveiro".</p>
+        </div>
+    </main>
+
+    <!-- Modelo de linha do quadro de serviços (clonado pelo JS para cada categoria — US-032).
+         As classes .card-categoria, .avatar-categoria, .card-categoria-nome e -descricao são as que o
+         js/telas/cliente.js preenche; não renomear. -->
+    <template id="modelo-card-categoria">
+        <a class="card-categoria linha-servico-categoria">
+            <span class="avatar-categoria" aria-hidden="true"></span>
+            <div class="linha-servico-textos">
+                <h2 class="card-categoria-nome"></h2>
+                <p class="card-categoria-descricao"></p>
+            </div>
+            <svg class="linha-servico-seta" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+    </template>
+
+    <!-- 1. Importa a biblioteca do Supabase oficial da internet -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+
+    <!-- 2. Conecta as suas chaves do banco de dados -->
+    <script src="js/servicos/supabase-config.js"></script>
+
+    <!-- 3. Busca as categorias na tabela 'categorias' -->
+    <script src="js/servicos/categorias.js"></script>
+
+    <!-- Sessão e menu por papel (DEBT-009) -->
+    <script src="js/servicos/sessao.js"></script>
+    <script src="js/telas/navegacao.js"></script>
+
+    <!-- 4. Roda a lógica da home -->
+    <script src="js/telas/cliente.js"></script>
+
+</body>
+</html>
